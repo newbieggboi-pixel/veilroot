@@ -14,10 +14,10 @@ const ctl=(c,op,d=Buffer.alloc(0))=>{try{c.s.write(Buffer.concat([Buffer.from([0
 const num=(v,a,b)=>typeof v==='number'&&isFinite(v)?Math.min(b,Math.max(a,v)):0,txt=(v,n)=>String(v??'').replace(/[\u0000-\u001f\u007f\u200b-\u200f\u202a-\u202e\u2066-\u2069\ufeff]/g,'').trim().slice(0,n);
 const arr=(v,n)=>Array.isArray(v)&&v.length<=n,nums=(v,n)=>arr(v,n)&&v.every(x=>typeof x==='number'&&isFinite(x));
 /* ตรวจทุกช่องที่ผู้เล่นส่งมา คืน undefined = ทิ้ง */
-const OK={sv:v=>txt(v,16)||'อรุณ',n:v=>txt(v,16)||'Guest',g:v=>v==='m'?'m':'f',c:v=>/^[a-z]{3,8}$/.test(v)?v:undefined,h:v=>/^#[0-9a-f]{6}$/i.test(v)?v:undefined,e:v=>v===0||v===1?v:null,lv:v=>num(v,1,50),p:v=>nums(v,2)&&v.length===2?[num(v[0],-180,180),num(v[1],-150,170)]:undefined,f:v=>v===-1?-1:1,u:v=>v?1:0,v:v=>num(v,0,20),hp:v=>num(v,0,1),x:v=>v?1:0,k:v=>num(v,0,1e9),
- a:v=>arr(v,6)&&typeof v[1]==='string'&&/^[a-z0-9]{2}$/.test(v[1])&&v.every((x,i)=>i===1||typeof x==='number')?v:undefined,em:v=>arr(v,2)&&typeof v[0]==='number'&&/^[a-z]{2,8}$/.test(v[1])?v:undefined,
+const OK={sv:v=>txt(v,16)||'อรุณ',n:v=>txt(v,16)||'Guest',g:v=>v==='m'?'m':'f',c:v=>/^[a-z]{3,8}$/.test(v)?v:undefined,h:v=>/^#[0-9a-f]{6}$/i.test(v)?v:undefined,e:v=>v===0||v===1?v:null,lv:v=>num(v,1,60),p:v=>nums(v,2)&&v.length===2?[num(v[0],-360,360),num(v[1],-290,315)]:undefined,r:v=>num(v,-4,4),s:v=>v===2?2:0,w:v=>v?1:0,v:v=>num(v,0,20),hp:v=>num(v,0,1),x:v=>v?1:0,k:v=>num(v,0,1e9),
+ a:v=>arr(v,6)&&typeof v[1]==='string'&&/^[a-z0-9]{2,3}$/.test(v[1])&&v.every((x,i)=>i===1||typeof x==='number')?v:undefined,em:v=>arr(v,2)&&typeof v[0]==='number'&&/^[a-z]{2,8}$/.test(v[1])?v:undefined,
  ct:(v,c)=>{if(!arr(v,2)||typeof v[0]!=='number')return;const t=Date.now();if(t-(c.ct||0)<1200)return;const s=txt(v[1],80);if(!s)return;c.ct=t;return[v[0],s]},
- q:v=>arr(v,16)&&v.every(x=>nums(x,6))?v:undefined,mb:v=>arr(v,32)&&v.every(x=>nums(x,6))?v:undefined};
+ q:v=>arr(v,16)&&v.every(x=>nums(x,8))?v:undefined,mb:v=>arr(v,32)&&v.every(x=>nums(x,6))?v:undefined};
 const roomN=s=>{let n=0;for(const c of C.values())if(c.st.sv===s)n++;return n};
 function msg(c,t){const now=Date.now();if(now-c.rt>1000){c.rt=now;c.rn=0}if(++c.rn>40){c.s.destroy();return}let m;try{m=JSON.parse(t)}catch(e){return}if(!m||typeof m!=='object'||Array.isArray(m))return;
  if(m.sv!==undefined){const s=OK.sv(m.sv);if(s!==c.st.sv){if(roomN(s)>=MAX_ROOM){send(c,{full:1});s!==c.st.sv&&(c.no=1);return}c.no=0;c.mv=1;c.st.sv=s;c.ch.sv=s}}if(c.no)return;
