@@ -65,3 +65,5 @@ Object.assign(UI,{
 {const c0=UI.chat;UI.chat=function(){c0.call(this);const c=$('chat');if(c.hidden||!NET.pty)return;const f=c.querySelector('form'),i=f.querySelector('input'),q=el('button','ch','','ปาร์ตี้');q.type='button';let on=0;q.onclick=()=>{on=on?0:1;q.classList.toggle('on',!!on);i.placeholder=on?'พิมพ์ถึงปาร์ตี้':'พิมพ์ข้อความถึงทุกคนในโลก'};f.insertBefore(q,i);const s0=f.onsubmit;f.onsubmit=e=>{if(!on)return s0(e);e.preventDefault();const s=i.value.trim();if(s){NET.send({pt:{k:'say',s}});UI.log(s,'[ปาร์ตี้] ฉัน')}c.hidden=true}}}
 setInterval(()=>{if(UI.aq.length&&UI.aq[0].e<Date.now())UI.asks()},1000);
 {const i0=NET.init;let ok=0;const hook=()=>{if(NET.ch&&NET.ch.onMsg&&!ok){ok=1;NET.ch.onMsg((k,m)=>NET.on(k,m));if(NET.ch.uid)NET.on('uid',NET.ch.uid)}else if(!ok)setTimeout(hook,200)};hook()}
+
+BOOT();
