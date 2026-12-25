@@ -52,7 +52,7 @@ let CID=0;const mkCx=(own,h,x,z,fx,fz,c,tx,tz)=>{const once=new Set(),cx={own,h,
  tp(X,Z){if(own){const o={x:P.x,z:P.z};if(okAt(X,Z,hAt(X,Z),1)){[P.x,P.z]=solid(X,Z,.4);h.x=P.x;h.z=P.z;h.y=hAt(P.x,P.z)}else{move(o,X-P.x,Z-P.z);P.x=h.x=o.x;P.z=h.z=o.z}P.inv=max(P.inv,.4);if(tx!==undefined){const m=near(P.x,P.z,4,1)[0];if(m)face(m)}}},
  heal(X,Z,r,k){if(P.on&&!P.dead&&hypot(P.x-X,P.z-Z)<r){const v=round(st.mhp*k*(own?st.hl:1));st.hp=min(st.mhp,st.hp+v);num(P.x,hAt(P.x,P.z)+1.9,P.z,'+'+v,'heal');UI.stat()}},
  aim(d){if(tx!==undefined){const dx=tx-x,dz=tz-z,l=hypot(dx,dz);if(l<=d+2)return[tx,tz];return[x+dx/l*d,z+dz/l*d]}return[x+fx*d*.65,z+fz*d*.65]},
- shadow(X,Z,f,cl,yw){if(SHD.length>9)return;const s=new Hero(h.ap,h.c,0,h.ev);s.form=h.form;s.M=h.form===s.form?h.mesh():null;s.Mf=h.form;s.x=X;s.z=Z;s.y=hAt(X,Z);s.yaw=s.ty=yw??f*PI/2;s.play(cl,1.9);s.t=.05;s.tint=lin(c[0],1.1);SHD.push({h:s,t:.24})}};return cx};
+ shadow(X,Z,f,cl,yw){if(SHD.length>9)return;const s=new Hero(h.ap,h.c,0,h.ev);s.form=h.form;s.x=X;s.z=Z;s.y=hAt(X,Z);s.yaw=s.ty=yw??f*PI/2;s.play(cl,1.9);s.t=.05;s.tint=lin(c[0],1.1);SHD.push({h:s,t:.24})}};return cx};
 const dmgMul=()=>(P.b.rage>0?1.45:1)*(P.b.amb>0?2.5:1);
 const target=r=>{let b=null,bd=r;for(const m of HL()){if(m.dead)continue;const dx=m.x-P.x,dz=m.z-P.z,d=hypot(dx,dz)-m.T.r*.7,s=d-((dx*P.fx+dz*P.fz)>0?1.6:0)-(P.tq===m?1.5:0);if(d<r&&s<bd){bd=s;b=m}}return b};
 const face=m=>{if(m){const dx=m.x-P.x,dz=m.z-P.z,l=hypot(dx,dz)||1;P.fx=dx/l;P.fz=dz/l}P.h.aim(P.fx,P.fz)};
